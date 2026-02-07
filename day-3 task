@@ -1,0 +1,220 @@
+//manual power calculator(base,exponent)
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+#include <stdlib.h>
+
+int main() {
+    int base, exponent;
+    int result = 1;
+    scanf("%d %d", &base, &exponent);
+    for(int i = 0; i < exponent; i++) {
+        result = result * base;
+    }
+    printf("%d", result);
+    return 0;
+}
+
+//fibonacci number
+int fib(int n){
+    if(n==0)
+    return 0;
+    if(n==1)
+    return 1;
+    int a=0,b=1,c;
+    for(int i=2;i<=n;i++){
+        c=a+b;
+        a=b;
+        b=c;
+    }
+    return b;
+}
+
+//tribonacci number
+int tribonacci(int n) {
+    int a = 0, b =1, c = 1, d;
+    if(n == 0)
+    return 0;
+    if(n == 1 || n == 2)
+    return 1;
+   int sum=0;
+    for(int i = 3; i <= n; i++) {
+        d = a + b + c;
+        a = b;
+        b = c;
+        c = d;
+    }
+    return c;
+}
+
+//common factors between the two number a and b
+int commonFactors(int a, int b) {
+      int count = 0;
+    for(int i =1; i <= a && i <=b; i++) {
+        if (a % i == 0 && b % i == 0) {
+            count++;
+        }
+    }
+    return count;
+}
+
+//number has a  3 divisors
+bool isThree(int n) {
+    int count = 0;
+    for (int i = 1; i <= n; i++) {
+        if(n % i == 0) {
+            count++;
+        }
+    }
+    if(count == 3) 
+    return true; 
+    else
+    return false;
+}
+
+//count the digit
+ int countDigits(int n) {
+    int count = 0;
+
+    while (n != 0) {
+        count++;
+        n = n / 10;
+    }
+
+    return count;
+}
+
+//minimum and maximum digit
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+#include <stdlib.h>
+int main() 
+{
+    int n;
+    scanf("%d",&n);
+    if(n<0)
+    {
+        n=n*-1;
+    }
+    int min=9,max=0;
+    if(n==0){
+        printf("0 0");
+        return 0;
+    }
+    while(n>0)
+    {
+        int temp = n%10;
+        if(temp<min){
+            min=temp;
+        }
+        if(temp>max){
+            max=temp;
+        }
+        n=n/10;
+    }
+    printf("%d %d",max,min);
+    return 0;
+}
+
+//reverse a number
+#include <stdio.h>
+
+int main(){
+int n;
+scanf("%d",&n);
+int rev=0;
+while (n>0){
+int r=n%10;
+rev=rev*10+r;
+n=n/10;
+}
+printf("%d",rev);
+return 0;
+
+}
+
+//palindrome number
+bool isPalindrome(int x) {
+    if (x < 0 || (x % 10 == 0 && x != 0)) {
+        return false;
+    }
+
+    int reversedHalf = 0;
+    while (x > reversedHalf) {
+        reversedHalf = reversedHalf * 10 + x % 10;
+        x /= 10;
+    }
+    return (x == reversedHalf || x == reversedHalf / 10);
+}
+
+//ARMSTRONG NUMBER
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <math.h>
+
+int main() {
+    long long N, original, sum = 0;
+    int n = 0, digit;
+    scanf("%lld", &N);
+    original = N;
+    long long temp = N;
+    while (temp > 0) {
+        temp /= 10;
+        n++;
+    }
+
+    temp = N;
+    while (temp > 0) {
+        digit = temp % 10;
+        sum += pow(digit, n);
+        temp /= 10;
+    }
+    if (sum == original)
+        printf("true\n");
+    else
+        printf("false\n");
+
+    return 0;
+}
+
+//input 5 hello output hello
+#include<stdio.h>
+int main(){
+    int n;
+    scanf("%d",&n);
+    char str[10];
+    scanf("%s", str);
+    printf("%s", str);
+    return 0;
+}
+
+//largest numbers in 3 numbers using ternary operator
+#include<stdio.h>
+int main(){
+  int a,b,c;
+  scanf("%d%d%d",&a,&b,&c);
+  int res = (a >= b) ? ((a >= c)? a : c): ((b >= c) ? b : c);
+  printf("%d",res);
+  return 0;
+}
+
+//2nd largest number
+#include<stdio.h>
+int main(){
+   int a,b,c;
+   scanf("%d%d%d",&a,&b,&c);
+   if(a < b){
+    if(c < b){
+        printf("%d is the 2nd greatest number",c);
+    }else{
+       printf("%d is the 2nd greatest number",b);
+    }
+   }else{
+    printf("%d is the 2nd greatest number",a);
+   }
+   return 0;
+}
